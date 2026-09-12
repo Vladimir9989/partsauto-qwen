@@ -1,0 +1,111 @@
+.game {
+  margin-top: 32px;
+  padding: 28px;
+  border-radius: 16px;
+  background-color: var(--header-bg-secondary);
+  border: 1px solid var(--header-border);
+}
+
+.gameTitle {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--header-accent);
+  margin-bottom: 12px;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--header-text-muted);
+  margin-bottom: 20px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card {
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--header-border);
+  background-color: var(--header-bg);
+  color: var(--header-text);
+  font-size: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.card:hover:not(:disabled) {
+  border-color: var(--header-accent);
+}
+
+.cardSelected {
+  border-color: var(--header-accent);
+  background-color: rgba(46, 134, 222, 0.12);
+}
+
+.cardMatched {
+  border-color: #2ecc71;
+  background-color: rgba(46, 204, 113, 0.15);
+  opacity: 0.7;
+  cursor: default;
+}
+
+.cardWrong {
+  border-color: #e74c3c;
+  background-color: rgba(231, 76, 60, 0.15);
+}
+
+.progress {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--header-text-muted);
+}
+
+.result {
+  text-align: center;
+}
+
+.resultScore {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--header-accent);
+  margin-bottom: 12px;
+}
+
+.resultText {
+  font-size: 16px;
+  color: var(--header-text);
+  margin-bottom: 20px;
+}
+
+.nextButton {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: none;
+  background-color: var(--header-accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.nextButton:hover {
+  background-color: var(--header-accent-hover);
+}

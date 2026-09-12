@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import SEO from '../components/SEO'
 import NewsQuiz from '../components/NewsQuiz'
+import NewsMatchGame from '../components/NewsMatchGame'
 import styles from './NewsDetailPage.module.css'
 
 const allKeywords = [
@@ -111,6 +112,7 @@ function NewsDetailPage() {
             />
 
             {news.quiz && <NewsQuiz questions={news.quiz} />}
+            {news.matchGame && <NewsMatchGame title={news.matchGame.title} pairs={news.matchGame.pairs} />}
           </article>
         </div>
       </div>

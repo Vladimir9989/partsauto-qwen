@@ -13,6 +13,7 @@ import WarrantyPage from './pages/WarrantyPage'
 import CartPage from './pages/CartPage'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
+import MetrikaTracker from './components/MetrikaTracker'
 import { useCartStore } from './store/useCartStore'
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
     <HelmetProvider>
       <ThemeProvider>
         <Router>
+          <MetrikaTracker />
           <Header cartItemsCount={totalItems} />
         <Routes>
           <Route path="/" element={<MainPage />} />

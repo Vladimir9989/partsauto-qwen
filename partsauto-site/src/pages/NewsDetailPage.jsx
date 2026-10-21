@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async'
 import SEO from '../components/SEO'
 import NewsQuiz from '../components/NewsQuiz'
 import NewsMatchGame from '../components/NewsMatchGame'
+import NewsDecision from '../components/NewsDecision'
 import styles from './NewsDetailPage.module.css'
 
 const allKeywords = [
@@ -113,6 +114,7 @@ function NewsDetailPage() {
 
             {news.quiz && <NewsQuiz questions={news.quiz} />}
             {news.matchGame && <NewsMatchGame title={news.matchGame.title} pairs={news.matchGame.pairs} />}
+            {news.decisionTool && <NewsDecision title={news.decisionTool.title} questions={news.decisionTool.questions} results={news.decisionTool.results} />}
           </article>
         </div>
       </div>

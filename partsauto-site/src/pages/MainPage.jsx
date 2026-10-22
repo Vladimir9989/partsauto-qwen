@@ -119,9 +119,9 @@ function MainPage() {
             <h1 className={styles.title}>
               <span
                 className={styles.normalText}
-                data-text="Выкуп авто в любом состоянии "
+                data-text="Авторазбор в Реже: выкуп авто, "
               >
-                Выкуп авто в любом состоянии
+                Авторазбор в Реже: выкуп авто,
               </span>
               <span className={styles.accent}> деньги сразу</span>
             </h1>

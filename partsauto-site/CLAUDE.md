@@ -195,6 +195,7 @@ curl -X POST https://razbor-vykup.ru/api/upload-car-image -F "image=@/path/to/fi
 - Оболочка читается при старте сервера: после изменения `pages.json` нужен деплой (`bash deploy.sh` перезапускает PM2).
 - Новый раздел сайта = запись в `pages.json` + маршрут в `App.jsx` + (по желанию) пункт в `SHELL_NAV` и в sitemap.
 - Метрика: `MetrikaTracker` отправляет просмотр на каждую смену маршрута (SPA).
+- Блок «Читайте наши новости» на главной: компонент `src/components/NewsPreview/` (3 последние новости по `createdAt`, JSON-LD `ItemList`); те же 3 ссылки и `ItemList` (с `data-rh`) есть в SEO-оболочке главной (`renderHomeNews` в `server/index.js`), так что роботы видят их без JS.
 - Адреса: склад и разборка — Реж, ул. Трудовая 95/2; пункт выдачи в Екатеринбурге — ул. Блюхера, 32 (возле ТЦ «Современник»).
 
 ## Переменные окружения (`.env`)

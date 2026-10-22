@@ -999,6 +999,25 @@ const SHELL_NAV = [
   ['/delivery', 'Оплата и доставка'], ['/warranty', 'Гарантия и возврат'], ['/news', 'Новости'],
 ];
 
+// Три последние новости для главной (та же сортировка и число, что в src/components/NewsPreview)
+function renderHomeNews() {
+  const latest = getNewsList()
+    .slice()
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 3);
+  if (!latest.length) return null;
+  const items = latest.map((n) => `<li><a href="/news/${escapeHtml(n.id)}">${escapeHtml(n.title)}</a> — <time datetime="${escapeHtml(n.createdAt || '')}">${escapeHtml(n.date || '')}</time></li>`).join('');
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: latest.map((n, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/news/${n.id}`, name: n.title })),
+  };
+  return {
+    html: `<h2>Читайте наши новости</h2><ul>${items}</ul><a href="/news">Читать все новости</a>`,
+    ld: `<script type="application/ld+json" data-rh="true">${JSON.stringify(itemList).replace(/</g, '\\u003c')}</script>`,
+  };
+}
+
 function renderShell(page, pathname) {
   const title = page.title === SITE_NAME ? SITE_NAME : `${page.title} | ${SITE_NAME}`;
   const canonical = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
@@ -1016,10 +1035,12 @@ function renderShell(page, pathname) {
     '<meta property="og:locale" content="ru_RU" data-rh="true" />',
   ].join('\n  ');
   const nav = SHELL_NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ');
-  const body = `<main id="seo-shell"><h1>${escapeHtml(page.h1)}</h1>${page.time ? `<time>${escapeHtml(page.time)}</time>` : ''}${page.text || ''}<nav>${nav}</nav></main>`;
+  const homeNews = pathname === '/' ? renderHomeNews() : null;
+  const text = (page.text || '') + (homeNews ? homeNews.html : '');
+  const body = `<main id="seo-shell"><h1>${escapeHtml(page.h1)}</h1>${page.time ? `<time>${escapeHtml(page.time)}</time>` : ''}${text}<nav>${nav}</nav></main>`;
   return indexTemplate
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
-    .replace('</head>', `  ${meta}\n</head>`)
+    .replace('</head>', () => `  ${meta}${homeNews ? `\n  ${homeNews.ld}` : ''}\n</head>`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
 }
 

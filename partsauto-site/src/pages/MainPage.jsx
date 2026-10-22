@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import styles from './MainPage.module.css'
 import CarsScroller from '../components/CarsScroller/CarsScroller'
 import CarSearch from '../components/CarSearch/CarSearch'
+import NewsPreview from '../components/NewsPreview/NewsPreview'
 import ContactsSection from '../components/ContactsSection/ContactsSection'
 import { useTheme } from '../context/ThemeContext'
 import { IconMax, IconAvito, IconVK, IconTelegram, IconDrom } from '../components/Icons'
@@ -195,6 +196,7 @@ function MainPage() {
       <CarsScroller />
       <CarSearch />
       <section className={styles.seoText} dangerouslySetInnerHTML={{ __html: seoPages["/"].text }} />
+      <NewsPreview />
       <ContactsSection id="contacts" />
     </>
   )

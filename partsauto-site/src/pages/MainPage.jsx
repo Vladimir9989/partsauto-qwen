@@ -61,7 +61,8 @@ function MainPage() {
     "name": "Разбор Выкуп",
     "url": "https://razbor-vykup.ru",
     "logo": "https://razbor-vykup.ru/logo-white.png",
-    "description": "Автозапчасти б/у, выкуп авто в любом состоянии. Деньги сразу.",
+    "description": "Авторазбор в Реже: автозапчасти б/у, выкуп авто в любом состоянии. Деньги сразу. Пункт выдачи запчастей в Екатеринбурге.",
+    "areaServed": ["Реж", "Екатеринбург", "Свердловская область"],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "ул. Трудовая 95/2",
@@ -88,6 +89,18 @@ function MainPage() {
         "description": "Выходной"
       }
     ],
+    "department": {
+      "@type": "AutoPartsStore",
+      "name": "Разбор Выкуп — пункт выдачи в Екатеринбурге",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Блюхера, 32",
+        "addressLocality": "Екатеринбург",
+        "addressRegion": "Свердловская область",
+        "addressCountry": "RU"
+      },
+      "telephone": "+7 (982) 604-80-40"
+    },
     "hasMap": "https://yandex.ru/maps/10788/rezh/house/ulitsa_trudovaya_95_2/"
   }
 

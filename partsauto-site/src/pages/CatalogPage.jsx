@@ -8,6 +8,7 @@ import FiltersPanel from '../components/FiltersPanel'
 import Pagination from '../components/Pagination'
 import SkeletonCard from '../components/SkeletonCard'
 import SEO from '../components/SEO'
+import seoPages from '../seo/pages.json'
 import { API_URL, ITEMS_PER_PAGE, SEARCH_DEBOUNCE_DELAY } from '../config'
 import styles from './CatalogPage.module.css'
 
@@ -283,14 +284,14 @@ function CatalogPage() {
   return (
     <>
       <SEO
-        title="Каталог автозапчастей"
-        description="Каталог автозапчастей б/у. Более 200 000 запчастей в наличии. Найдите нужные детали для вашего автомобиля по выгодным ценам в Екатеринбурге и Реже."
+        title={seoPages["/catalog"].title}
+        description={seoPages["/catalog"].description}
         keywords={allKeywords.join(", ")}
       />
 
       <div className={styles.catalogPage}>
         <div className={styles.catalogContainer}>
-          <h1 className={styles.pageTitle}>Каталог автозапчастей</h1>
+          <h1 className={styles.pageTitle}>{seoPages["/catalog"].h1}</h1>
 
           {/* Компактные фильтры для планшетов */}
           <div className={styles.compactFiltersWrapper}>

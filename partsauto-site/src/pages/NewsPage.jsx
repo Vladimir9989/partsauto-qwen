@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
+import seoPages from '../seo/pages.json'
 import styles from './NewsPage.module.css'
 
 const allKeywords = [
@@ -51,14 +52,14 @@ function NewsPage() {
   return (
     <>
       <SEO
-        title="Новости"
-        description="Новости компании Разбор Выкуп. Обновления ассортимента, акции и важные объявления."
+        title={seoPages["/news"].title}
+        description={seoPages["/news"].description}
         keywords={allKeywords.join(", ")}
       />
 
       <div className={styles.newsPage}>
         <div className={styles.container}>
-          <h1 className={styles.pageTitle}>Новости</h1>
+          <h1 className={styles.pageTitle}>{seoPages["/news"].h1}</h1>
           
           {news.length === 0 ? (
             <div className={styles.empty}>Новостей пока нет</div>

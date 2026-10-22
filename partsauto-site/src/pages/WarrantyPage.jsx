@@ -1,4 +1,5 @@
 import SEO from '../components/SEO'
+import seoPages from '../seo/pages.json'
 import styles from './WarrantyPage.module.css'
 
 const allKeywords = [
@@ -23,14 +24,14 @@ function WarrantyPage() {
   return (
     <>
       <SEO
-        title="Гарантия и возврат"
-        description="Условия гарантии и возврата автозапчастей б/у. Правила обмена и возврата товара. Гарантия на двигатели и трансмиссию 14 дней."
+        title={seoPages["/warranty"].title}
+        description={seoPages["/warranty"].description}
         keywords={allKeywords.join(", ")}
       />
 
       <div className={styles.warrantyPage}>
         <div className={styles.container}>
-          <h1 className={styles.pageTitle}>Гарантия и возврат</h1>
+          <h1 className={styles.pageTitle}>{seoPages["/warranty"].h1}</h1>
 
           <div className={styles.content}>
             <p className={styles.introText}>

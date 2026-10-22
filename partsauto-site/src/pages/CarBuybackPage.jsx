@@ -1,4 +1,5 @@
 import SEO from '../components/SEO'
+import seoPages from '../seo/pages.json'
 import styles from './CarBuybackPage.module.css'
 
 const allKeywords = [
@@ -23,14 +24,14 @@ function CarBuybackPage() {
   return (
     <>
       <SEO
-        title="Выкуп авто"
-        description="Срочный выкуп авто в любом состоянии. Деньги сразу от 10 000 рублей. Выкупаем целые, битые, кредитные, сгоревшие автомобили. Бесплатный выезд и оценка."
+        title={seoPages["/car-buyback"].title}
+        description={seoPages["/car-buyback"].description}
         keywords={allKeywords.join(", ")}
       />
 
       <div className={styles.buybackPage}>
         <div className={styles.container}>
-          <h1 className={styles.pageTitle}>Выкуп авто</h1>
+          <h1 className={styles.pageTitle}>{seoPages["/car-buyback"].h1}</h1>
           <div className={styles.termsCard}>
             <h3 className={styles.cardTitle}>Срочный выкуп автомобиля!!!</h3>
             <p className={styles.offerText}>

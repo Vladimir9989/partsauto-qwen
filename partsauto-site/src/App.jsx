@@ -11,6 +11,7 @@ import CarBuybackPage from './pages/CarBuybackPage'
 import DeliveryPage from './pages/DeliveryPage'
 import WarrantyPage from './pages/WarrantyPage'
 import CartPage from './pages/CartPage'
+import NotFoundPage from './pages/NotFoundPage'
 import Header from './components/Header/Header'
 import Footer from './components/Footer/Footer'
 import MetrikaTracker from './components/MetrikaTracker'
@@ -35,6 +36,7 @@ function App() {
           <Route path="/car-buyback" element={<CarBuybackPage />} />
           <Route path="/delivery" element={<DeliveryPage />} />
           <Route path="/warranty" element={<WarrantyPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <Footer />
         <Toaster

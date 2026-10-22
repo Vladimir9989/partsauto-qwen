@@ -1,4 +1,5 @@
 import SEO from '../components/SEO'
+import seoPages from '../seo/pages.json'
 import styles from './DeliveryPage.module.css'
 
 const allKeywords = [
@@ -23,14 +24,14 @@ function DeliveryPage() {
   return (
     <>
       <SEO
-        title="Оплата и доставка"
-        description="Способы оплаты и доставки автозапчастей. Доставка по Екатеринбургу и всей России через ТК. Самовывоз в Реже и Екатеринбурге."
+        title={seoPages["/delivery"].title}
+        description={seoPages["/delivery"].description}
         keywords={allKeywords.join(", ")}
       />
 
       <div className={styles.deliveryPage}>
         <div className={styles.container}>
-          <h1 className={styles.pageTitle}>Оплата и доставка</h1>
+          <h1 className={styles.pageTitle}>{seoPages["/delivery"].h1}</h1>
 
           <div className={styles.advantagesSection}>
             <h2 className={styles.sectionTitle}>Преимущества</h2>

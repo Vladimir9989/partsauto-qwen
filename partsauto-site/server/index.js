@@ -972,12 +972,113 @@ app.get('/sitemap.xml', (req, res) => {
   res.send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`);
 });
 
-// ===== СТАТИКА И FALLBACK (В КОНЦЕ!) =====
-app.use(express.static(path.join(__dirname, '../dist')));
+// ===== СТАТИКА, SEO-ОБОЛОЧКА И FALLBACK (В КОНЦЕ!) =====
+// Сайт — SPA, поэтому для роботов подставляем в index.html уникальные title/description/canonical и готовый текст страницы.
+// React при запуске заменяет содержимое #root, а теги с data-rh="true" заменяет Helmet.
+const DIST_DIR = path.join(__dirname, '../dist');
+const SITE_NAME = 'Разбор Выкуп';
+let indexTemplate = null;
+let seoPages = {};
 
-// SPA fallback - для всех остальных запросов отдаём index.html
+function loadSeoAssets() {
+  try {
+    indexTemplate = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
+    seoPages = JSON.parse(fs.readFileSync(path.join(DIST_DIR, 'seo-pages.json'), 'utf8'));
+  } catch (error) {
+    console.error('SEO-оболочка недоступна, отдаём обычный index.html:', error.message);
+    indexTemplate = null;
+  }
+}
+loadSeoAssets();
+
+const escapeHtml = (value) => String(value)
+  .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+const SHELL_NAV = [
+  ['/', 'Главная'], ['/catalog', 'Каталог запчастей'], ['/car-buyback', 'Выкуп авто'],
+  ['/delivery', 'Оплата и доставка'], ['/warranty', 'Гарантия и возврат'], ['/news', 'Новости'],
+];
+
+function renderShell(page, pathname) {
+  const title = page.title === SITE_NAME ? SITE_NAME : `${page.title} | ${SITE_NAME}`;
+  const canonical = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
+  const image = page.image || `${SITE_URL}/logo-white.png`;
+  const meta = [
+    `<meta name="description" content="${escapeHtml(page.description)}" data-rh="true" />`,
+    `<link rel="canonical" href="${escapeHtml(canonical)}" data-rh="true" />`,
+    page.noindex ? '<meta name="robots" content="noindex, nofollow" data-rh="true" />' : '',
+    `<meta property="og:title" content="${escapeHtml(title)}" data-rh="true" />`,
+    `<meta property="og:description" content="${escapeHtml(page.description)}" data-rh="true" />`,
+    `<meta property="og:type" content="${page.ogType || 'website'}" data-rh="true" />`,
+    `<meta property="og:url" content="${escapeHtml(canonical)}" data-rh="true" />`,
+    `<meta property="og:image" content="${escapeHtml(image)}" data-rh="true" />`,
+    `<meta property="og:site_name" content="${SITE_NAME}" data-rh="true" />`,
+    '<meta property="og:locale" content="ru_RU" data-rh="true" />',
+  ].join('\n  ');
+  const nav = SHELL_NAV.map(([href, label]) => `<a href="${href}">${label}</a>`).join(' · ');
+  const body = `<main id="seo-shell"><h1>${escapeHtml(page.h1)}</h1>${page.time ? `<time>${escapeHtml(page.time)}</time>` : ''}${page.text || ''}<nav>${nav}</nav></main>`;
+  return indexTemplate
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
+    .replace('</head>', `  ${meta}\n</head>`)
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+}
+
+app.get('/index.html', (req, res) => res.redirect(301, '/'));
+app.use(express.static(DIST_DIR, { index: false }));
+
+const NOT_FOUND_PAGE = {
+  title: 'Страница не найдена',
+  description: 'Такой страницы нет. Перейдите на главную или в каталог б/у запчастей.',
+  h1: 'Страница не найдена',
+  text: '<p>Возможно, адрес изменился или страница удалена.</p>',
+  noindex: true,
+};
+
 app.use((req, res) => {
-  res.sendFile(path.join(__dirname, '../dist/index.html'));
+  if (req.method !== 'GET' && req.method !== 'HEAD') return res.status(404).end();
+  const pathname = req.path;
+  const query = req.url.slice(req.path.length);
+
+  // Лишний слеш и index.html — на каноничный адрес
+  if (pathname === '/index.html') return res.redirect(301, '/');
+  if (pathname.length > 1 && pathname.endsWith('/')) return res.redirect(301, pathname.replace(/\/+$/, '') + query);
+
+  // Старые адреса прежнего сайта (WordPress), которые остались в индексе
+  if (/^\/(shop|product|product-tag|product-category)(\/|$)/.test(pathname)) return res.redirect(301, '/catalog');
+  if (pathname === '/' && (req.query.p !== undefined || req.query.s !== undefined || req.query.page_id !== undefined)) return res.redirect(301, '/');
+
+  if (pathname.startsWith('/api/')) return res.status(404).json({ success: false, error: 'Не найдено' });
+  if (path.extname(pathname)) return res.status(404).type('text/plain').send('Not found');
+
+  if (!indexTemplate) loadSeoAssets();
+  if (!indexTemplate) return res.sendFile(path.join(DIST_DIR, 'index.html'));
+
+  let page = seoPages[pathname];
+  let status = 200;
+
+  const newsMatch = pathname.match(/^\/news\/([^/]+)$/);
+  if (!page && newsMatch) {
+    const item = getNewsList().find((n) => String(n.id) === newsMatch[1]);
+    if (item) {
+      const plain = (item.content || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      const imgMatch = (item.content || '').match(/<img[^>]+src="([^">]+)"/);
+      page = {
+        title: item.title,
+        description: item.metaDescription || plain.substring(0, 200),
+        h1: item.title,
+        time: item.date,
+        text: item.content || '',
+        ogType: 'article',
+        image: imgMatch ? `${SITE_URL}${imgMatch[1]}` : undefined,
+      };
+    }
+  }
+
+  if (!page) {
+    page = NOT_FOUND_PAGE;
+    status = 404;
+  }
+  res.status(status).type('html').send(renderShell(page, pathname));
 });
 
 app.listen(PORT, '0.0.0.0', () => {

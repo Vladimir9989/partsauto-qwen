@@ -513,3 +513,24 @@
     right: 5px;
   }
 }
+.seoText {
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 0 20px;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+.seoText h2 {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.seoText h3 {
+  font-size: 20px;
+  margin: 24px 0 8px;
+}
+
+.seoText a {
+  color: var(--header-accent);
+}

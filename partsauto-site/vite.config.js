@@ -1,8 +1,21 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import fs from 'fs'
+
+// Кладёт данные SEO-страниц в dist: их читает Express, чтобы отдавать роботам готовые title/description/текст
+const emitSeoPages = () => ({
+  name: 'emit-seo-pages',
+  generateBundle() {
+    this.emitFile({
+      type: 'asset',
+      fileName: 'seo-pages.json',
+      source: fs.readFileSync('src/seo/pages.json', 'utf8'),
+    })
+  },
+})
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), emitSeoPages()],
   
   server: {
     host: '0.0.0.0',

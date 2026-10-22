@@ -9,6 +9,7 @@ import { useTheme } from '../context/ThemeContext'
 import { IconMax, IconAvito, IconVK, IconTelegram, IconDrom } from '../components/Icons'
 import SEO from '../components/SEO'
 import StructuredData from '../components/StructuredData'
+import seoPages from '../seo/pages.json'
 
 const allKeywords = [
   "автозапчасти", "выкуп авто", "разборка", "Реж", "Екатеринбург", "б/у запчасти",
@@ -93,8 +94,8 @@ function MainPage() {
   return (
     <>
       <SEO
-        title="Главная"
-        description="Автозапчасти б/у. Выкуп авто в любом состоянии. Деньги сразу. Работаем в Екатеринбурге и Реже. Более 200 000 запчастей в наличии."
+        title={seoPages["/"].title}
+        description={seoPages["/"].description}
         keywords={allKeywords.join(", ")}
       />
       <StructuredData data={organizationSchema} />
@@ -180,6 +181,7 @@ function MainPage() {
 
       <CarsScroller />
       <CarSearch />
+      <section className={styles.seoText} dangerouslySetInnerHTML={{ __html: seoPages["/"].text }} />
       <ContactsSection id="contacts" />
     </>
   )

@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { IconMax, IconAvito, IconVK, IconTelegram, IconDrom } from '../components/Icons'
 import SEO from '../components/SEO'
+import seoPages from '../seo/pages.json'
 import styles from './CartPage.module.css'
 
 function CartPage() {
@@ -156,8 +157,8 @@ function CartPage() {
   return (
     <>
       <SEO
-        title="Корзина"
-        description="Оформление заказа автозапчастей. Самовывоз в Реже и Екатеринбурге."
+        title={seoPages["/cart"].title}
+        description={seoPages["/cart"].description}
         noindex={true}
       />
 

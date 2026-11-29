@@ -1040,8 +1040,19 @@ function renderShell(page, pathname) {
   const body = `<main id="seo-shell"><h1>${escapeHtml(page.h1)}</h1>${page.time ? `<time>${escapeHtml(page.time)}</time>` : ''}${text}<nav>${nav}</nav></main>`;
   return indexTemplate
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
-    .replace('</head>', () => `  ${meta}${homeNews ? `\n  ${homeNews.ld}` : ''}\n</head>`)
+    .replace('</head>', () => `  ${meta}${homeNews ? `\n  ${homeNews.ld}` : ''}${page.ld ? `\n  ${page.ld}` : ''}\n</head>`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+}
+
+// FAQPage JSON-LD для новости с полем faq ([{q, a}]); тот же блок строит NewsDetailPage через Helmet
+function renderFaqLd(faq) {
+  if (!Array.isArray(faq) || faq.length === 0) return '';
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  };
+  return `<script type="application/ld+json" data-rh="true">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
 app.get('/index.html', (req, res) => res.redirect(301, '/'));
@@ -1091,6 +1102,7 @@ app.use((req, res) => {
         text: item.content || '',
         ogType: 'article',
         image: imgMatch ? `${SITE_URL}${imgMatch[1]}` : undefined,
+        ld: renderFaqLd(item.faq),
       };
     }
   }

@@ -5,6 +5,8 @@ import SEO from '../components/SEO'
 import NewsQuiz from '../components/NewsQuiz'
 import NewsMatchGame from '../components/NewsMatchGame'
 import NewsDecision from '../components/NewsDecision'
+import NewsMythFact from '../components/NewsMythFact'
+import NewsChecklist from '../components/NewsChecklist'
 import styles from './NewsDetailPage.module.css'
 
 const allKeywords = [
@@ -82,6 +84,16 @@ function NewsDetailPage() {
     ...(ogImage ? { image: `${siteUrl}${ogImage}` } : {}),
   }
 
+  const faqData = Array.isArray(news.faq) && news.faq.length > 0 ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: news.faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  } : null
+
   return (
     <>
       <SEO
@@ -97,6 +109,7 @@ function NewsDetailPage() {
         <meta property="article:author" content="Разбор Выкуп" />
         <meta property="article:section" content="Автозапчасти" />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        {faqData && <script type="application/ld+json">{JSON.stringify(faqData)}</script>}
       </Helmet>
 
       <div className={styles.newsDetailPage}>
@@ -115,6 +128,8 @@ function NewsDetailPage() {
             {news.quiz && <NewsQuiz questions={news.quiz} />}
             {news.matchGame && <NewsMatchGame title={news.matchGame.title} pairs={news.matchGame.pairs} />}
             {news.decisionTool && <NewsDecision title={news.decisionTool.title} questions={news.decisionTool.questions} results={news.decisionTool.results} />}
+            {news.mythFact && <NewsMythFact title={news.mythFact.title} cards={news.mythFact.cards} />}
+            {news.checklist && <NewsChecklist title={news.checklist.title} items={news.checklist.items} results={news.checklist.results} />}
           </article>
         </div>
       </div>

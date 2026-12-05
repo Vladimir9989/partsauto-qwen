@@ -7,6 +7,7 @@ import NewsMatchGame from '../components/NewsMatchGame'
 import NewsDecision from '../components/NewsDecision'
 import NewsMythFact from '../components/NewsMythFact'
 import NewsChecklist from '../components/NewsChecklist'
+import NewsMessageBuilder from '../components/NewsMessageBuilder'
 import styles from './NewsDetailPage.module.css'
 
 const allKeywords = [
@@ -130,6 +131,7 @@ function NewsDetailPage() {
             {news.decisionTool && <NewsDecision title={news.decisionTool.title} questions={news.decisionTool.questions} results={news.decisionTool.results} />}
             {news.mythFact && <NewsMythFact title={news.mythFact.title} cards={news.mythFact.cards} />}
             {news.checklist && <NewsChecklist title={news.checklist.title} items={news.checklist.items} results={news.checklist.results} />}
+            {news.messageBuilder && <NewsMessageBuilder {...news.messageBuilder} />}
           </article>
         </div>
       </div>
